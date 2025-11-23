@@ -1,0 +1,548 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    overflow: hidden;  
+    background: whitesmoke;
+    font-family: Arial, sans-serif;
+}
+
+#quiz-container{
+   background-image: linear-gradient(180deg,rgb(93, 87, 87),rgb(15, 83, 100));
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.section{
+    height: 40%;                
+    width: 40%;
+    margin: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: 600;
+    border-radius: 20px;
+    box-shadow: 0px 8px 32px black;
+    border: none;
+    transition: all 0.7s ease;
+    cursor: pointer;
+    text-shadow: 0px 2px 5px black;
+}
+
+.section:hover{
+    transform: translateY(30px);
+}
+
+.quiz-container{
+    scrollbar-width: none;
+}
+
+.quiz-container::-webkit-scrollbar{
+    display: none;
+}
+
+.section[data-section="0"]{
+    background-image: linear-gradient(45deg, #4ade80, #2dd4bf);
+}
+
+.section[data-section="1"]{
+    background-image: linear-gradient(45deg, #818cf8, #3b82f6);
+}
+
+.section[data-section="2"]{
+    background-image: linear-gradient(45deg, #fbbf24, #f97316);
+}
+
+.section[data-section="3"]{
+    background-image: linear-gradient(45deg, #fb7185, #f43f5e);
+}
+
+#question-container{
+    padding: 30px;
+    display: none;
+    margin-top: 20px;
+}
+
+#scrol{
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+#question{
+    height: 100%;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+#option div{
+    padding: 10px;
+    margin: 5px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    border: 1px solid #007bff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#option div:hover{
+    background-color: #eef4ff;
+}
+
+#next-button{
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color:  #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#next-button:hover{
+    background-color: #0056b3;
+}
+
+.selected{
+    background-color: #d1e0ff !important;
+}
+
+#feedback{
+    font-size: 18px;
+    font-weight: bold;
+    margin: 5px 0px !important;
+    margin-top: 10px !important;
+    background-color: transparent;
+    border: 0px solid #fff !important;
+    border-radius: 5px;
+    cursor: default;
+}
+
+input[type="text"],
+input[type="number"]{
+    width: 80%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #007bff;
+    font-size: 16px;
+    font-family: "Inter","sans-serif";
+}
+
+button.submit-answer {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button.submit-answer:hover{
+    background-color: #218838;
+}
+
+#scoreDiv{
+    background-image: linear-gradient(145deg,black,aqua);
+    text-shadow: 0px 5px 10px black;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #28a745;
+    font-size: 40px;
+    font-weight: 800;
+}
+
+#scorebtn{
+    margin: 20px;
+    padding: 30px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0px 8px 32px black;
+    background: red;
+    color: white;
+    transition: all 0.7s ease;
+}
+
+.login-conainer{
+   background-image: url('https://media.istockphoto.com/id/1201405775/photo/programming-code-abstract-technology-background-of-software-developer-and-computer-script.jpg?s=612x612&w=0&k=20&c=lHjEUFp3EiP5fSnClZNViqP18mbnNnXKikEr0dq0I-Y=');
+    background-size: cover;     
+    background-position: center; 
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.blog-conainer{
+   background: #000;
+ color: wheat;
+    height: 70%;
+    width: 80%;
+    border:none;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 8px 32px rgba(0,0,0,0.8);
+    transition: all 0.8s ease;
+}
+
+
+
+.blog-conainer {
+    position: relative;
+    overflow: hidden;
+}
+
+.blog-conainer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    pointer-events: none;
+    padding: 3px;
+    background: linear-gradient(90deg, #00eaff, #ff00ea, #00eaff);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    animation: borderMove 4s linear infinite;
+}
+
+@keyframes borderMove {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 400% 0%;
+    }
+}
+
+.login-contant{
+    height: 70%;
+    width: 50%;
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    font-size: 30px;
+    text-shadow: 0px 2px 5px gray;
+    padding: 30px;
+}
+
+#para{
+    font-size: 20px;
+    color: gray;
+    text-shadow: 0px 2px 5px gray;
+}
+
+.img{
+    height: 70%;
+    width: 50%;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid black;
+}
+
+.img img{
+    height: 70%;
+    width: 70%;
+    border-radius: 5px;
+    box-shadow: 0px 5px 25px black;
+    transition: all 0.6s ease;
+}
+
+.img img:hover{
+    transform: translateY(10px);
+}
+
+#scorebtn:hover{
+    transform: translateY(20px);
+}
+input{
+    border: none;
+    background: #000;
+    color: white;
+   
+}
+.login-contant button{
+    background: greenyellow;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    box-shadow: 0px 5px 18px rgb(150, 135, 135);
+    transition: all 0.5s ease;
+}
+.login-contant button:hover{
+    transform: translateY(6px);
+}
+
+@media (max-width: 600px) {
+    #quiz-container {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .section {
+        width: 90%;
+        height: 120px;
+        font-size: 22px;
+        margin: 10px 0;
+        transform: none !important;
+    }
+
+    #question-container {
+        padding: 15px;
+        margin-top: 10px;
+    }
+
+    #question {
+        font-size: 20px;
+    }
+
+    #option div {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+    #next-button {
+        width: 100%;
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    #scoreDiv {
+        font-size: 28px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    #scorebtn {
+        padding: 20px;
+        font-size: 18px;
+        width: 80%;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+    .section {
+        width: 45%;
+        height: 160px;
+        font-size: 26px;
+    }
+
+    #question-container {
+        padding: 20px;
+    }
+
+    #question {
+        font-size: 22px;
+    }
+
+    #option div {
+        font-size: 18px;
+    }
+
+    #scoreDiv {
+        font-size: 32px;
+    }
+
+    #scorebtn {
+        font-size: 20px;
+        padding: 25px;
+    }
+}
+
+.moving-ball,
+.moving-ball-2 {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 9999;
+}
+
+.moving-ball {
+    background: radial-gradient(circle, #ffffff, #ff3d67);
+    animation: borderMoveClockwise 8s linear infinite,
+               glow 1.2s linear infinite;
+}
+
+.moving-ball-2 {
+    background: radial-gradient(circle, #ffffff, #3dff67);
+    animation: borderMoveAnti 8s linear infinite,
+               glow 1.2s linear infinite;
+}
+
+@keyframes borderMoveClockwise {
+    0%   { top: 0; left: 0; }
+    25%  { top: 0; left: calc(100vw - 35px); }
+    50%  { top: calc(100vh - 35px); left: calc(100vw - 35px); }
+    75%  { top: calc(100vh - 35px); left: 0; }
+    100% { top: 0; left: 0; }
+}
+
+@keyframes borderMoveAnti {
+    0%   { top: 0; left: 0; }
+    25%  { top: calc(100vh - 35px); left: 0; }
+    50%  { top: calc(100vh - 35px); left: calc(100vw - 35px); }
+    75%  { top: 0; left: calc(100vw - 35px); }
+    100% { top: 0; left: 0; }
+}
+
+@keyframes glow {
+    0%   { box-shadow: 0 0 10px #ff3d67;}
+    50%  { box-shadow: 0 0 25px #ff6b9c;}
+    100% { box-shadow: 0 0 10px #ff3d67;}
+}
+
+@media (max-width: 600px) {
+    .moving-ball,
+    .moving-ball-2 {
+        height: 25px;
+        width: 25px;
+    }
+
+    @keyframes borderMoveClockwise { 
+        0%   { top: 0; left: 0; }
+        25%  { top: 0; left: calc(100vw - 25px); }
+        50%  { top: calc(100vh - 25px); left: calc(100vw - 25px); }
+        75%  { top: calc(100vh - 25px); left: 0; }
+        100% { top: 0; left: 0; }
+    }
+
+    @keyframes borderMoveAnti {
+        0%   { top: 0; left: 0; }
+        25%  { top: calc(100vh - 25px); left: 0; }
+        50%  { top: calc(100vh - 25px); left: calc(100vw - 25px); }
+        75%  { top: 0; left: calc(100vw - 25px); }
+        100% { top: 0; left: 0; }
+    }
+}
+@media (max-width: 600px) {
+
+    .login-conainer {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .blog-conainer {
+        flex-direction: column;
+        width: 95%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .login-contant {
+        width: 100%;
+        height: auto;
+        font-size: 22px;
+        padding: 20px;
+        border: none;
+    }
+
+    #para {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .img {
+        width: 100%;
+        height: auto;
+        border: none;
+        padding: 10px;
+    }
+
+    .img img {
+        width: 90%;
+        height: auto;
+    }
+
+    .login-contant button {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    input {
+        width: 100%;
+        font-size: 16px;
+        padding: 12px;
+    }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+
+    .blog-conainer {
+        width: 90%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .login-contant {
+        width: 50%;
+        height: auto;
+        font-size: 26px;
+        padding: 20px;
+    }
+
+    #para {
+        font-size: 18px;
+    }
+
+    .img {
+        width: 50%;
+        height: auto;
+        padding: 10px;
+        border: none;
+    }
+
+    .img img {
+        width: 90%;
+        height: auto;
+    }
+
+    input {
+        width: 90%;
+        font-size: 18px;
+        padding: 12px;
+    }
+
+    .login-contant button {
+        width: 80%;
+        padding: 12px;
+        font-size: 18px;
+    }
+}

@@ -1,0 +1,25 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    
+}
+.colum{
+    height: 100vh;
+    border: 1px solid black;
+    width: 100%;
+    padding: 16px;
+   
+}
+.task{
+    background: gray;
+    padding: 16px;
+    border: 1px solid black;
+    margin: 10px;
+}

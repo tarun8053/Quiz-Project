@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        video{
+            height: 400px;
+            width: 800px;
+            border:1px solid red;
+        }
+        .btns{
+            height: 100px;
+            width: 800px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+        .btn{
+            height: 60px;
+            width: 170px;
+            margin: 2px;
+            color: whitesmoke;
+            background: rgb(85, 125, 85);
+            font-size: 20px;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0px 7px 25px black;
+            transition: all 0.8s ease;
+        }
+        .btn:hover{
+            transform: scale(1.1);
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <video id="video"controls>
+        <source src="https://samplelib.com/lib/preview/mp4/sample-5s.mp4">
+    </video>
+    <div class="btns">
+        <button class="btn" onclick="palyVideo()">Play</button>
+        <button class="btn" onclick="pushVideo()">Push</button>
+        <button class="btn" onclick="forward()">Forward</button>
+        <button class="btn" onclick="backword()">Backword</button>
+    </div>
+</div>
+    <script>
+        function palyVideo(){
+            document.getElementById("video").play();
+        }
+        function pushVideo(){
+             document.getElementById("video").pause();
+        }
+        function forward(){
+            document.getElementById("video").currentTime++;
+        }
+        function backword(){
+             document.getElementById("video").currentTime--;
+        }
+    </script>
+</body>
+</html>
